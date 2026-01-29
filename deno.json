@@ -1,0 +1,10 @@
+{
+  "name": "@glubean/example-tests",
+  "version": "0.1.0",
+  "imports": {
+    "@glubean/sdk": "jsr:@glubean/sdk"
+  },
+  "tasks": {
+    "test": "deno run -A api.test.ts"
+  }
+}
