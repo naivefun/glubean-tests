@@ -1,24 +1,24 @@
 /**
  * JSONPlaceholder API Tests
- * 
+ *
  * Example test file demonstrating Glubean SDK usage.
  * Run locally: glubean run api.test.ts
  */
 
-import { testCase } from "jsr:@glubean/sdk";
+import { test } from "@glubean/sdk";
 
 // ============================================================================
 // Posts API Tests
 // ============================================================================
 
-export const listPosts = testCase(
+export const listPosts = test(
   {
     id: "list-posts",
     name: "List All Posts",
     tags: ["posts", "smoke"],
   },
   async (ctx) => {
-    const baseUrl = ctx.vars.BASE_URL;
+    const baseUrl = ctx.vars.require("BASE_URL");
     ctx.log("Fetching all posts...");
 
     const response = await fetch(`${baseUrl}/posts`);
@@ -38,14 +38,14 @@ export const listPosts = testCase(
   }
 );
 
-export const getPostById = testCase(
+export const getPostById = test(
   {
     id: "get-post",
     name: "Get Post by ID",
     tags: ["posts"],
   },
   async (ctx) => {
-    const baseUrl = ctx.vars.BASE_URL;
+    const baseUrl = ctx.vars.require("BASE_URL");
     const postId = 1;
     ctx.log(`Fetching post ${postId}...`);
 
@@ -64,14 +64,14 @@ export const getPostById = testCase(
   }
 );
 
-export const createPost = testCase(
+export const createPost = test(
   {
     id: "create-post",
     name: "Create New Post",
     tags: ["posts", "crud"],
   },
   async (ctx) => {
-    const baseUrl = ctx.vars.BASE_URL;
+    const baseUrl = ctx.vars.require("BASE_URL");
     const newPost = {
       userId: 1,
       title: "Test Post from Glubean",
@@ -102,14 +102,14 @@ export const createPost = testCase(
 // Users API Tests
 // ============================================================================
 
-export const listUsers = testCase(
+export const listUsers = test(
   {
     id: "list-users",
     name: "List All Users",
     tags: ["users", "smoke"],
   },
   async (ctx) => {
-    const baseUrl = ctx.vars.BASE_URL;
+    const baseUrl = ctx.vars.require("BASE_URL");
 
     ctx.log("Fetching all users...");
 
@@ -127,14 +127,14 @@ export const listUsers = testCase(
   }
 );
 
-export const getUserById = testCase(
+export const getUserById = test(
   {
     id: "get-user",
     name: "Get User by ID",
     tags: ["users"],
   },
   async (ctx) => {
-    const baseUrl = ctx.vars.BASE_URL;
+    const baseUrl = ctx.vars.require("BASE_URL");
     const userId = 1;
 
     ctx.log(`Fetching user ${userId}...`);
@@ -155,14 +155,14 @@ export const getUserById = testCase(
 // Todos API Tests
 // ============================================================================
 
-export const listTodos = testCase(
+export const listTodos = test(
   {
     id: "list-todos",
     name: "List All Todos",
     tags: ["todos", "smoke"],
   },
   async (ctx) => {
-    const baseUrl = ctx.vars.BASE_URL;
+    const baseUrl = ctx.vars.require("BASE_URL");
 
     ctx.log("Fetching all todos...");
 
@@ -176,7 +176,9 @@ export const listTodos = testCase(
       expected: 200,
     });
 
-    const completed = todos.filter((t: { completed: boolean }) => t.completed).length;
+    const completed = todos.filter(
+      (t: { completed: boolean }) => t.completed
+    ).length;
     ctx.log(`Found ${todos.length} todos (${completed} completed)`);
   }
 );

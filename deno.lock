@@ -1,0 +1,16 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@glubean/sdk@0.2": "0.2.0"
+  },
+  "jsr": {
+    "@glubean/sdk@0.2.0": {
+      "integrity": "550f825e39e236dd1c2e8459e62ab162da657915d0d44602d3208cb756b78291"
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "jsr:@glubean/sdk@0.2"
+    ]
+  }
+}
