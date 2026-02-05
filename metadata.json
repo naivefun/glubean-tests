@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1",
+  "specVersion": "2.0",
+  "generatedBy": "@glubean/cli@0.2.4",
+  "generatedAt": "2026-02-05T05:55:34.848Z",
+  "rootHash": "sha256-553c707b16f02c25b986a655f22f2e3eead1d4ced17333610c7e3ed13ddef96b",
+  "files": {
+    "api.test.ts": {
+      "hash": "sha256-9ef33fcfd222b7b097fc9c03c8afe6851afd73d2e883aaacfc2f3a598c989dd7",
+      "exports": [
+        {
+          "type": "testCase",
+          "id": "create-post",
+          "name": "Create New Post",
+          "tags": [
+            "posts",
+            "crud"
+          ],
+          "exportName": "createPost"
+        },
+        {
+          "type": "testCase",
+          "id": "get-post",
+          "name": "Get Post by ID",
+          "tags": [
+            "posts"
+          ],
+          "exportName": "getPostById"
+        },
+        {
+          "type": "testCase",
+          "id": "get-user",
+          "name": "Get User by ID",
+          "tags": [
+            "users"
+          ],
+          "exportName": "getUserById"
+        },
+        {
+          "type": "testCase",
+          "id": "list-posts",
+          "name": "List All Posts",
+          "tags": [
+            "posts",
+            "smoke"
+          ],
+          "exportName": "listPosts"
+        },
+        {
+          "type": "testCase",
+          "id": "list-todos",
+          "name": "List All Todos",
+          "tags": [
+            "todos",
+            "smoke"
+          ],
+          "exportName": "listTodos"
+        },
+        {
+          "type": "testCase",
+          "id": "list-users",
+          "name": "List All Users",
+          "tags": [
+            "users",
+            "smoke"
+          ],
+          "exportName": "listUsers"
+        }
+      ]
+    }
+  },
+  "testCount": 6,
+  "fileCount": 1,
+  "tags": [
+    "crud",
+    "posts",
+    "smoke",
+    "todos",
+    "users"
+  ],
+  "warnings": []
+}

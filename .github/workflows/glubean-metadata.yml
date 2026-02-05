@@ -1,0 +1,22 @@
+name: Glubean Metadata
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v1
+        with:
+          deno-version: v2.x
+      - name: Generate metadata.json
+        run: deno run -A jsr:@glubean/cli scan
+      - name: Verify metadata.json
+        run: git diff --exit-code metadata.json
